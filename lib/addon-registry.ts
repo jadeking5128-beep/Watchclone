@@ -1,4 +1,4 @@
-import type { InstalledAddon } from "@/lib/addons-types";
+import type { InstalledAddon } from "@/lib/addons";
 
 /**
  * Source-controlled catalogue providers.
