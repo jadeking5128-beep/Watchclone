@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { House, Compass, Bookmark, Search, Play, Plus, ChevronRight, ChevronLeft, X, Star, CircleUserRound, ArrowUpRight } from "lucide-react";
-import { BUILT_IN_ADDONS } from "@/lib/addons";
+import { BUILT_IN_ADDONS } from "@/lib/addon-registry";
 
 type Film={id:number;title:string;year:string;genre:string;rating:string;runtime:string;poster:string;backdrop:string;description?:string;source?:string};
 type CatalogMeta={id:string;type?:string;name:string;poster?:string;background?:string;description?:string;releaseInfo?:string;imdbRating?:string;runtime?:string;genres?:string[]};
