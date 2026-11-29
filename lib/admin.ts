@@ -30,7 +30,7 @@ export function verifyAdminSession(request: NextRequest) {
   const token = request.cookies.get(COOKIE_NAME)?.value;
   if (!key || !token) return false;
   const [expires, supplied, extra] = token.split(".");
-  if (!expires || !supplied || extra || !/^\\d+$/.test(expires)) return false;
+  if (!expires || !supplied || extra || !/^\d+$/.test(expires)) return false;
   if (Number(expires) <= Math.floor(Date.now() / 1000)) return false;
   const expected = signature(expires, key);
   const a = Buffer.from(createHash("sha256").update(supplied).digest());
