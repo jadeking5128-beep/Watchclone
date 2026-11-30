@@ -16,7 +16,7 @@ export default function Home() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntro(false), 7200);
+    const timer = window.setTimeout(() => setIntro(false), 14000);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
@@ -42,13 +42,15 @@ export default function Home() {
       <div className={intro ? "intro intro--visible" : "intro intro--gone"} aria-hidden={!intro}>
         <div className="intro-atmosphere"><i /><i /><i /></div>
         <div className="intro-top"><span>NOCRAMPS® / FIELD OFFICE 001</span><span>AN INVESTIGATION INTO THE MALE CONDITION</span></div>
-        <div className="intro-center">
-          <span className="intro-kicker">A DECLARATION / READ BEFORE PROCEEDING</span>
-          <h2 className="intro-statement manifesto-intro"><span>WE HAVE</span><em>RECEIVED</em><span>YOUR COMPLAINT.</span></h2>
-          <p className="intro-manifesto-copy">THE BODY IS NOT A MACHINE. THE MAN IS NOT A FUCKING MACHINE OPERATOR. AND “I'M FINE” IS NOT A MEDICAL, LEGAL OR PARTICULARLY CONVINCING STATEMENT.</p>
-          <div className="intro-subline"><span>THIS OFFICE RECOGNISES THE RIGHT TO BE A MESS.</span><b>DECLARATION 001 / 2026</b></div>
+        <div className="intro-film">
+          <div className="intro-film-meta"><span>NOCRAMPS® ORIGINAL MOTION STATEMENT</span><span>PLAYBACK / 001—004</span></div>
+          <div className="film-scene scene-one"><span className="scene-index">01 / THE NOTICE</span><h2>WE HAVE<br/><em>RECEIVED</em><br/><span>YOUR COMPLAINT.</span></h2><p>THE BODY HAS OFFICIALLY HAD ENOUGH.</p></div>
+          <div className="film-scene scene-two"><span className="scene-index">02 / THE FINDING</span><h2>YOU ARE NOT<br/><em>A MACHINE.</em></h2><p>STOP ACTING LIKE THE WARRANTY EXPIRED.</p></div>
+          <div className="film-scene scene-three"><span className="scene-index">03 / THE EVIDENCE</span><h2>BALLS ITCH.<br/><em>SPERM CRAMPS.</em><br/>LIFE HAPPENS.</h2><p>THE COMMITTEE HAS NO FURTHER COMMENT.</p></div>
+          <div className="film-scene scene-four"><span className="scene-index">04 / THE REQUEST</span><h2>KEEP THE<br/><em>OFFICE OPEN.</em></h2><p>INDEPENDENT. UNFUNDED. UNNECESSARILY COMMITTED.</p></div>
+          <div className="intro-film-footer"><span>AN INDEPENDENT EDITORIAL PROJECT — NOT A CHARITY</span><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">SUPPORT NOCRAMPS <ArrowUpRight size={14}/></a></div>
         </div>
-        <div className="intro-bottom"><span>NO HEROICS REQUIRED. NO EXPLANATION OWED.</span><button onClick={closeIntro}>ENTER THE RECORD <ArrowUpRight size={13} /></button></div>
+        <div className="intro-bottom"><span>THE FILM WILL END. THE COMPLAINTS WILL NOT.</span><button onClick={closeIntro}>SKIP INTRO <ArrowUpRight size={13} /></button></div>
         <span className="intro-index">NC—001</span>
       </div>
 
@@ -60,7 +62,7 @@ export default function Home() {
           <a href="#experiences" onClick={() => setMenu(false)}>CASE FILES</a>
           <a href="#about" onClick={() => setMenu(false)}>THE OFFICE</a>
         </nav>
-        <a className="header-cta" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">KEEP THIS NONSENSE ALIVE <ArrowUpRight size={14} /></a>
+        <a className="header-cta" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">SUPPORT THE PROJECT <ArrowUpRight size={14} /></a>
         <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       </header>
 
@@ -117,6 +119,14 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="support-section" id="support">
+        <div className="support-kicker"><span>03 — THE CONTINUATION FUND</span><span>INDEPENDENT / READER-SUPPORTED</span></div>
+        <div className="support-grid">
+          <div><p className="eyebrow">IF THIS MADE YOU STOP SCROLLING</p><h2>FUND THE<br/><em>FURTHER NONSENSE.</em></h2></div>
+          <div className="support-copy"><p>NOCRAMPS is an independent creative project. There is no organisation behind it and no charity claim attached. If you want to see the next issue, the next absurd report, and this little black-and-white institution keep going, you can support the work directly.</p><p className="support-small">A contribution supports the project itself. No guilt. No pressure. Just a tip jar for the paperwork.</p><a className="donate-button" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">MAKE A CONTRIBUTION <ArrowUpRight size={18}/></a></div>
+        </div>
+      </section>
+
       <section className="field-notes section-pad" id="experiences">
         <div className="section-label"><span>03 — CASE FILES</span><span>SELECTED INCIDENTS / NAMES WITHHELD</span></div>
         <div className="field-heading reveal"><h2>THE BODY<br /><em>IS A SNITCH.</em></h2><p>Four files from the endless archive of being a person in a body. Some details have been withheld out of respect for absolutely nobody.</p></div>
@@ -127,7 +137,7 @@ export default function Home() {
       <section className="closing" id="about">
         <div className="closing-top"><span>NOCRAMPS® / THE OFFICE REMAINS OPEN</span><span>END OF REPORT / BEGINNING OF ANOTHER COMPLAINT</span></div>
         <h2 className="reveal">YOU ARE<br /><em>NOT A MACHINE.</em><br /><span>ACT LIKE IT.</span></h2>
-        <div className="closing-bottom"><p>Drink some water. Call your friend.<br />Stop pretending every problem is “nothing.”</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">SUPPORT THIS PROJECT <ArrowUpRight size={15} /></a></div>
+        <div className="closing-bottom"><p>Drink some water. Call your friend.<br />Stop pretending every problem is “nothing.”</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">MAKE A CONTRIBUTION <ArrowUpRight size={15} /></a></div>
       </section>
 
       <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. INDEPENDENT EDITORIAL NONSENSE.</span><span>PLEASE FILE ALL COMPLAINTS WITH REALITY.</span><a className="footer-support" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE ↗</a></footer>
