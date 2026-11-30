@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Menu, X, MoveUpRight, Plus } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Menu, X, MoveUpRight } from "lucide-react";
 
 const notes = [
   { n: "001", tag: "PHYSICAL DEPARTMENT", title: "The balls itch. The meeting continues.", copy: "A deeply inconvenient sensation has entered the record. The subject has attempted to ignore it with the confidence of a man who has never once solved a problem by ignoring it. Results remain disappointing.", mark: "ITCH / UNRESOLVED" },
@@ -14,7 +14,6 @@ export default function Home() {
   const [intro, setIntro] = useState(true);
   const [menu, setMenu] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [soundless, setSoundless] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIntro(false), 7200);
