@@ -371,3 +371,52 @@ h1{font-size:clamp(3.5rem,15vw,7.5rem)}
  .bulletin-stamp{width:82px;height:82px;font-size:7px;right:6vw;bottom:3vh}
 }
 @media(prefers-reduced-motion:reduce){.bulletin-lines p{animation:none}}
+
+
+/* NOCRAMPS / emergency broadcast + propaganda print wall */
+.emergency-trigger{display:inline-flex;align-items:center;gap:9px;background:transparent;color:#eeeae2;border:1px solid rgba(238,234,226,.5);padding:11px 13px;font:8px var(--mono);letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.emergency-trigger:hover{background:#eeeae2;color:#080808}
+.emergency-light,.broadcast-live-dot{width:7px;height:7px;border-radius:50%;background:#e9e5dc;display:inline-block;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:emergencyPulse 1.4s infinite}
+@keyframes emergencyPulse{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.propaganda-wall{background:#111;padding:35px 4.2vw 55px;border-bottom:1px solid #333;overflow:hidden}
+.propaganda-heading{display:flex;justify-content:space-between;border-bottom:1px solid #444;padding-bottom:15px;color:#929292;font:9px var(--mono);letter-spacing:.13em}
+.poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:35px 0 22px}
+.campaign-poster{min-height:430px;position:relative;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s;filter:grayscale(1)}
+.campaign-poster:hover{transform:translateY(-8px) rotate(-.5deg);filter:grayscale(.7)}
+.campaign-poster:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#111 4px)}
+.poster-one{background:#e9e6df;color:#080808;transform:rotate(-1deg)}
+.poster-two{background:#151515;color:#f0eee9;border:1px solid #555;transform:translateY(15px)}
+.poster-three{background:#bcbab4;color:#080808;transform:rotate(1deg)}
+.poster-topline,.poster-bottom{display:flex;justify-content:space-between;gap:10px;font:8px var(--mono);letter-spacing:.1em}
+.poster-topline{border-bottom:1px solid currentColor;padding-bottom:12px}
+.campaign-poster h2{font:900 clamp(2.7rem,5.4vw,5.8rem)/.82 var(--sans);letter-spacing:-.1em;margin:auto 0;position:relative;z-index:1}
+.campaign-poster h2 em{font:italic 600 .86em var(--serif);letter-spacing:-.07em}
+.poster-one h2 em{color:#777}
+.poster-two h2{font-size:clamp(2.5rem,4.8vw,5rem)}
+.poster-two h2 em{color:#aaa}
+.poster-three h2 em{color:#555}
+.poster-bottom{border-top:1px solid currentColor;padding-top:12px}
+.poster-stamp{position:absolute;right:18px;top:42%;border:2px solid #111;padding:9px 12px;transform:rotate(12deg);font:900 13px var(--mono);letter-spacing:.12em}
+.poster-symbol{position:absolute;right:20px;top:64px;font:900 4rem var(--sans);letter-spacing:-.14em;color:#555;opacity:.4}
+.poster-cross{position:absolute;right:12px;top:55px;font:900 5rem var(--sans);opacity:.25}
+.propaganda-footnote{font:8px var(--mono);letter-spacing:.13em;color:#777;margin:8px 0 0}
+.broadcast-overlay{position:fixed;inset:0;z-index:2000;background:#050505;color:#f0eee9;padding:28px 4.2vw;display:flex;flex-direction:column;justify-content:space-between;overflow:auto;isolation:isolate;animation:broadcastIn .35s ease both}
+@keyframes broadcastIn{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+.broadcast-scanlines{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.15;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.12) 4px),radial-gradient(ellipse at 50% 50%,#333,transparent 65%)}
+.broadcast-top,.broadcast-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;font:9px var(--mono);letter-spacing:.12em;color:#999}
+.broadcast-top>span:first-child{display:flex;align-items:center;gap:10px;color:#eee}
+.broadcast-live-dot{background:#eee}
+.broadcast-content{width:min(100%,1150px);margin:auto;padding:7vh 0}
+.broadcast-kicker{font:9px var(--mono);letter-spacing:.18em;color:#999}
+.broadcast-content h2{font:900 clamp(4.5rem,15vw,14rem)/.78 var(--sans);letter-spacing:-.11em;margin:28px 0 34px}
+.broadcast-content h2 em{font:italic 500 .8em var(--serif);letter-spacing:-.08em;color:#aaa}
+.broadcast-rule{height:1px;background:#666;width:100%;margin:30px 0}
+.broadcast-message{font:700 clamp(1.2rem,3vw,2.5rem)/1.1 var(--sans);letter-spacing:-.05em}
+.broadcast-subcopy{font-size:14px;line-height:1.8;color:#aaa;max-width:570px}
+.broadcast-order{display:block;margin-top:35px;font:10px var(--mono);letter-spacing:.13em}
+.broadcast-bottom{border-top:1px solid #444;padding-top:18px}
+.broadcast-bottom button{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#eeeae2;color:#080808;border:1px solid #eeeae2;font:9px var(--mono);letter-spacing:.1em;cursor:pointer;transition:background .25s,color .25s}
+.broadcast-bottom button:hover{background:transparent;color:#eeeae2}
+@media(max-width:900px){.site-header{gap:10px}.emergency-trigger{font-size:7px;padding:10px 8px}.header-cta{font-size:7px;padding:10px 8px}.poster-grid{gap:10px}.campaign-poster{min-height:360px;padding:16px}}
+@media(max-width:760px){.site-header{gap:7px}.emergency-trigger{font-size:0;gap:0;padding:10px}.emergency-light{width:8px;height:8px}.emergency-trigger svg{display:none}.header-cta{font-size:6px;margin-right:0;padding:9px 7px;white-space:nowrap}.poster-grid{grid-template-columns:1fr;gap:22px;padding:28px 3vw}.campaign-poster{min-height:390px;padding:22px}.campaign-poster h2{font-size:clamp(3.8rem,15vw,6rem)}.poster-two{transform:none}.poster-one,.poster-three{transform:none}.propaganda-wall{padding:25px 5vw 40px}.propaganda-heading{font-size:7px;line-height:1.6;gap:14px}.broadcast-overlay{padding:20px 5vw}.broadcast-top,.broadcast-bottom{font-size:7px;line-height:1.6}.broadcast-top span:last-child{display:none}.broadcast-content{padding:6vh 0}.broadcast-content h2{font-size:clamp(4rem,17vw,7rem)}.broadcast-subcopy{font-size:13px}.broadcast-bottom{align-items:flex-start;flex-direction:column}.broadcast-bottom button{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.emergency-light,.broadcast-live-dot{animation:none}.broadcast-overlay{animation:none}.campaign-poster{transition:none}}
