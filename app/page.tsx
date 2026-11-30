@@ -1,55 +1,107 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import { House, Compass, Bookmark, Search, Play, Plus, ChevronRight, ChevronLeft, X, Star, CircleUserRound, ArrowUpRight } from "lucide-react";
-import { BUILT_IN_ADDONS } from "@/lib/addon-registry";
 
-type Film={id:number;title:string;year:string;genre:string;rating:string;runtime:string;poster:string;backdrop:string;description?:string;source?:string};
-type CatalogMeta={id:string;type?:string;name:string;poster?:string;background?:string;description?:string;releaseInfo?:string;imdbRating?:string;runtime?:string;genres?:string[]};
-function stableId(value:string){let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}return hash>>>0;}
-function toFilm(meta:CatalogMeta,source:string):Film{
-const year=meta.releaseInfo?.match(/[0-9]{4}/)?.[0]||"";
-return {id:stableId(meta.id),title:meta.name,year,genre:meta.genres?.slice(0,2).join(" · ")||(meta.type==="series"?"Series":meta.type==="anime"?"Anime":"Movie"),rating:meta.imdbRating||"—",runtime:meta.runtime||"",poster:meta.poster||"",backdrop:meta.background||meta.poster||"",description:meta.description,source};
-}
-const LIBRARY_KEY="afterframe.library.v1";
+import { useEffect, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, Menu, X, ArrowRight, MoveUpRight } from "lucide-react";
 
-function PosterCard({film,saved,onSave,onOpen}:{film:Film;saved:boolean;onSave:()=>void;onOpen:()=>void}){
-return <article className="poster-card"><button className="poster-art" style={{backgroundImage:`url("${film.poster}")`}} onClick={onOpen} aria-label={`Open ${film.title}`}><span className="poster-year">{film.year}</span><span className="poster-play"><Play size={17} fill="currentColor"/></span></button><button className={saved?"poster-save is-saved":"poster-save"} onClick={onSave} aria-label={saved?"Remove from library":"Save to library"}><Bookmark size={15} fill={saved?"currentColor":"none"}/></button><div className="poster-copy"><div><h3>{film.title}</h3><p>{film.genre}</p></div><span className="poster-rating"><Star size={11} fill="currentColor"/> {film.rating}</span></div></article>;
-}
-function Shelf({title,eyebrow,items,saved,onSave,onOpen}:{title:string;eyebrow:string;items:Film[];saved:number[];onSave:(id:number)=>void;onOpen:(film:Film)=>void}){
-return <section className="shelf"><div className="shelf-heading"><div><span className="shelf-eyebrow">{eyebrow}</span><h2>{title}</h2></div><div className="shelf-controls"><button aria-label="Scroll left" onClick={e=>e.currentTarget.closest(".shelf")?.querySelector(".shelf-track")?.scrollBy({left:-520,behavior:"smooth"})}><ChevronLeft size={17}/></button><button aria-label="Scroll right" onClick={e=>e.currentTarget.closest(".shelf")?.querySelector(".shelf-track")?.scrollBy({left:520,behavior:"smooth"})}><ChevronRight size={17}/></button></div></div><div className="shelf-track">{items.map(film=><PosterCard key={film.id} film={film} saved={saved.includes(film.id)} onSave={()=>onSave(film.id)} onOpen={()=>onOpen(film)}/>)}</div></section>;
-}
+const notes = [
+  { n: "01", tag: "THE LOWER ABDOMEN", title: "The emergency meeting", copy: "A stomach that chooses the worst possible moment to become a breaking-news event.", mark: "UNSCHEDULED" },
+  { n: "02", tag: "THE GENERAL DISCOMFORT", title: "An itch without a plot", copy: "No explanation. No warning. Just a deeply inconvenient reminder that the body has opinions.", mark: "UNRESOLVED" },
+  { n: "03", tag: "THE DAILY STRUGGLE", title: "The waistband dispute", copy: "A quiet conflict between fabric, weather and the human desire to simply get on with the day.", mark: "ONGOING" },
+];
 
-export default function Home(){
-const [activeTab,setActiveTab]=useState("Home"),[query,setQuery]=useState(""),[saved,setSaved]=useState<number[]>([]),[notice,setNotice]=useState(""),[selectedFilm,setSelectedFilm]=useState<Film|null>(null);
-const [films,setFilms]=useState<Film[]>([]),[catalogLoading,setCatalogLoading]=useState(false),[catalogError,setCatalogError]=useState(""),[addonsReady,setAddonsReady]=useState(false);
-const [addons,setAddons]=useState(BUILT_IN_ADDONS);
-useEffect(()=>{try{localStorage.removeItem("afterframe.addons.v1");localStorage.removeItem("afterframe.addons.defaults.v1");const savedRaw=localStorage.getItem(LIBRARY_KEY);const savedIds=savedRaw?JSON.parse(savedRaw):[];setSaved(Array.isArray(savedIds)?savedIds.filter((id):id is number=>Number.isFinite(id)):[]);}catch{setSaved([]);}setAddons(BUILT_IN_ADDONS);setAddonsReady(true);},[]);
-useEffect(()=>{if(!addonsReady)return;let cancelled=false;async function loadCatalogues(){if(!addons.length){setFilms([]);setCatalogError("");setCatalogLoading(false);return;}setCatalogLoading(true);setCatalogError("");const collected:Film[]=[];let failures=0;await Promise.all(addons.map(async addon=>{try{const base="/api/catalog?manifestUrl="+encodeURIComponent(addon.manifestUrl);const manifestResponse=await fetch(base,{cache:"no-store"});const manifestData=await manifestResponse.json();if(!manifestResponse.ok)throw new Error(manifestData.error||"Manifest unavailable");const catalogs=Array.isArray(manifestData.catalogs)?manifestData.catalogs.slice(0,12):[];const catalogResults=await Promise.allSettled(catalogs.map(async (catalog:{id:string;type:string;name?:string;extra?:string[]})=>{const searchArg=catalog.extra?.includes("search")&&query.trim()?"&search="+encodeURIComponent(query.trim()):"";const url=base+"&catalogId="+encodeURIComponent(catalog.id)+"&type="+encodeURIComponent(catalog.type)+searchArg;const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Catalogue unavailable");return (Array.isArray(data.metas)?data.metas.slice(0,30):[]).map((meta:CatalogMeta)=>toFilm(meta,manifestData.addon||addon.manifest.name));}));for(const result of catalogResults)if(result.status==="fulfilled")collected.push(...result.value);}catch{failures+=1;}}));if(cancelled)return;const unique=new Map<string,Film>();for(const film of collected){if(film.title&&!unique.has(String(film.id)))unique.set(String(film.id),film);}setFilms(Array.from(unique.values()));if(!collected.length&&failures)setCatalogError("Could not load catalogues from the installed sources. Check the add-on URLs or try again.");setCatalogLoading(false);}const timer=window.setTimeout(()=>{loadCatalogues();},250);return()=>{cancelled=true;window.clearTimeout(timer);};},[addons,addonsReady,query]);
-const filteredFilms=useMemo(()=>films.filter(f=>(f.title.toLowerCase().includes(query.toLowerCase()))&&(activeTab!=="Library"||saved.includes(f.id))),[query,activeTab,saved]);
-const toggleSave=(id:number)=>setSaved(current=>{const next=current.includes(id)?current.filter(x=>x!==id):[...current,id];try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(next));}catch{setNotice("This browser could not save your library.");}return next;});
-const openFilm=(film:Film)=>setSelectedFilm(film);
-const featured=films[0];
-const genreFilms=films.filter(f=>/sci-fi|fantasy|anime/i.test(f.genre));
-const ratedFilms=[...films].sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0));
+export default function Home() {
+  const [intro, setIntro] = useState(true);
+  const [menu, setMenu] = useState(false);
+  const [progress, setProgress] = useState(0);
 
-return <div className="app-shell">
-<aside className="sidebar"><a className="app-logo" href="#" aria-label="Afterframe home"><span>A</span></a><div className="side-rule"/><nav className="side-nav" aria-label="Main navigation">
-<button className={activeTab==="Home"?"side-link active":"side-link"} onClick={()=>setActiveTab("Home")}><House/><span>Home</span></button>
-<button className={activeTab==="Discover"?"side-link active":"side-link"} onClick={()=>setActiveTab("Discover")}><Compass/><span>Discover</span></button>
-<button className={activeTab==="Library"?"side-link active":"side-link"} onClick={()=>setActiveTab("Library")}><Bookmark/><span>My library</span>{saved.length>0&&<i>{saved.length}</i>}</button></nav>
-<div className="sidebar-bottom"><button className="side-profile" onClick={()=>setNotice("Profile settings will be available in a later update.")} aria-label="Profile"><CircleUserRound/></button></div></aside>
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntro(false), 2500);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+  }, []);
 
-<main className="main-view"><header className="topbar"><div className="mobile-brand"><span>A</span><b>AFTERFRAME</b></div><div className="breadcrumb"><span>YOUR LIBRARY</span><ChevronRight size={13}/><strong>{activeTab==="Home"?"HOME":activeTab.toUpperCase()}</strong></div><div className="topbar-actions"><label className="global-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search titles, people, genres…"/><kbd>⌘ K</kbd></label><button className="avatar" onClick={()=>setNotice("Profile settings will be available in a later update.")} aria-label="Profile">T</button></div></header>
+  const closeIntro = () => setIntro(false);
 
-{activeTab==="Home"&&!query&&featured&&<section className="feature" style={{backgroundImage:`url("${featured.backdrop}")`}}><div className="feature-gradient"/><div className="feature-content"><div className="feature-overline"><span/> FEATURED TITLE <i/> {featured.year}</div><h1>{featured.title}</h1><p className="feature-description">{featured.description||"Explore this title from your connected catalogue sources."}</p><div className="feature-meta"><span><Star size={13} fill="currentColor"/> {featured.rating}</span><span>{featured.runtime}</span><span>{featured.genre}</span><span className="quality-tag">{featured.source||"ADD-ON"}</span></div><div className="feature-actions"><button className="watch-button" onClick={()=>openFilm(featured)}><Play size={16} fill="currentColor"/> View details</button><button className="list-button" onClick={()=>toggleSave(featured.id)}>{saved.includes(featured.id)?<Bookmark size={16} fill="currentColor"/>:<Plus size={17}/>} {saved.includes(featured.id)?"In my library":"Add to library"}</button></div></div><div className="feature-foot"><span>01 <i/> {String(Math.min(films.length,99)).padStart(2,"0")}</span><span>ARTWORK-LED DISCOVERY</span></div></section>}
+  return (
+    <main>
+      <div className="scroll-progress" style={{ width: progress + "%" }} />
+      <div className={`intro ${intro ? "intro--visible" : "intro--gone"}`} aria-hidden={!intro}>
+        <div className="intro-top"><span>NOCRAMPS®</span><span>INDEPENDENT OBSERVATORY / 001</span></div>
+        <div className="intro-center"><span className="intro-kicker">A PUBLIC SERVICE ANNOUNCEMENT</span><div className="intro-word">NO<span>CRAMPS</span><i>.</i></div><div className="intro-line" /></div>
+        <div className="intro-bottom"><span>THE BODY HAS FILED A COMPLAINT.</span><button onClick={closeIntro}>SKIP INTRO ↗</button></div>
+      </div>
 
-<div className="library-content">
-{activeTab==="Library"?<div className="page-heading"><div><span className="section-overline">YOUR COLLECTION</span><h1>My <em>library</em></h1><p>Titles you have saved for later.</p></div><span className="count-label">{filteredFilms.length} TITLES</span></div>:activeTab==="Discover"||query?<div className="page-heading"><div><span className="section-overline">EXPLORE THE CATALOGUE</span><h1>Find your <em>next watch.</em></h1><p>Search connected add-on catalogues.</p></div><span className="count-label">{filteredFilms.length} RESULTS</span></div>:<div className="shelves-intro"><div><span className="section-overline">DISCOVER FROM YOUR CONNECTED SOURCES</span><h2>Made for your <em>next movie night.</em></h2></div><span className="preview-note">CONNECTED SOURCES</span></div>}
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="Nocramps home">NC<span>®</span></a>
+        <nav className={menu ? "nav nav--open" : "nav"}>
+          <a href="#dispatch" onClick={() => setMenu(false)}>THE DISPATCH</a>
+          <a href="#manifesto" onClick={() => setMenu(false)}>MANIFESTO</a>
+          <a href="#field-notes" onClick={() => setMenu(false)}>FIELD NOTES</a>
+          <a href="#about" onClick={() => setMenu(false)}>ABOUT</a>
+        </nav>
+        <a className="header-cta" href="#manifesto">FILE A COMPLAINT <ArrowUpRight size={14} /></a>
+        <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      </header>
 
-{filteredFilms.length>0?(activeTab==="Library"||activeTab==="Discover"||query?<section className="all-results"><div className="results-grid">{filteredFilms.map(f=><PosterCard key={f.id} film={f} saved={saved.includes(f.id)} onSave={()=>toggleSave(f.id)} onOpen={()=>openFilm(f)}/>)}</div></section>:<><Shelf title="Popular right now" eyebrow="FROM YOUR SOURCES" items={films.slice(0,12)} saved={saved} onSave={toggleSave} onOpen={openFilm}/>{(genreFilms.length>0)&&<Shelf title="Worlds beyond our own" eyebrow="SCI-FI & FANTASY" items={genreFilms.slice(0,12)} saved={saved} onSave={toggleSave} onOpen={openFilm}/>}<Shelf title="Top rated" eyebrow="THE COLLECTION" items={ratedFilms.slice(0,12)} saved={saved} onSave={toggleSave} onOpen={openFilm}/></>):<div className="empty-state"><Bookmark size={25}/><h3>{activeTab==="Library"?"Your library is empty":catalogLoading?"Loading your catalogues":"No catalogue titles yet"}</h3><p>{activeTab==="Library"?"Save titles from the home screen and they will appear here.":catalogError||"The built-in catalogue source has not returned any titles. Check your connection and try again."}</p>{activeTab==="Library"&&<button onClick={()=>{setActiveTab("Home");setQuery("");}}>Explore titles <ArrowUpRight size={15}/></button>}</div>}
-</div>
-<footer className="app-footer"><span>AFTERFRAME <i>·</i> YOUR MEDIA, YOUR WAY</span><span>LIVE ADD-ON CATALOGUES</span></footer></main>
+      <section className="hero" id="top">
+        <div className="hero-meta"><span>VOL. 01 — THE HUMAN CONDITION</span><span>EST. ON A BAD DAY</span></div>
+        <div className="hero-title-wrap">
+          <p className="eyebrow hero-eyebrow"><span className="dot" /> A VERY UNOFFICIAL PUBLICATION</p>
+          <h1>THE BODY<br /><em>HAS</em> <span className="outline-word">OPINIONS.</span></h1>
+          <div className="hero-bottom">
+            <p className="hero-deck">A field guide to the small, ridiculous, deeply inconvenient things that happen to being human.</p>
+            <a href="#dispatch" className="round-link" aria-label="Scroll to dispatch"><ArrowDownRight size={25} /></a>
+          </div>
+        </div>
+        <div className="hero-image">
+          <div className="hero-image-grain" />
+          <div className="hero-image-copy"><span>FIG. 001</span><span>THE EVERYDAY MALE CONDITION</span></div>
+          <div className="hero-image-stamp">NOT<br />A MEDICAL<br />JOURNAL</div>
+        </div>
+        <div className="hero-caption"><span>01 / A STUDY IN MINOR CATASTROPHES</span><span>SCROLL TO INVESTIGATE ↓</span></div>
+      </section>
 
-{selectedFilm&&<div className="modal-backdrop detail-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelectedFilm(null);}}><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button className="modal-close detail-close" onClick={()=>setSelectedFilm(null)} aria-label="Close title details"><X size={19}/></button><div className="detail-art" style={{backgroundImage:`linear-gradient(90deg,#111110 0%,#111110d9 46%,#11111025 100%),linear-gradient(0deg,#111110 0%,transparent 55%),url("${selectedFilm.backdrop||selectedFilm.poster}")`}}/><div className="detail-body"><span className="section-overline">AFTERFRAME / TITLE FILE</span><h2 id="detail-title">{selectedFilm.title}</h2><div className="detail-meta"><span>{selectedFilm.year||"YEAR UNKNOWN"}</span><span>{selectedFilm.genre}</span>{selectedFilm.runtime&&<span>{selectedFilm.runtime}</span>}<span><Star size={12} fill="currentColor"/> {selectedFilm.rating}</span></div><p className="detail-description">{selectedFilm.description||"No synopsis has been provided by this catalogue source."}</p><div className="detail-source"><span className="detail-source-mark"/> METADATA SOURCE <strong>{selectedFilm.source||"CONNECTED CATALOGUE"}</strong></div><div className="playback-status"><div><span className="section-overline">PLAYBACK AVAILABILITY</span><strong>No verified provider connected</strong><p>AFTERFRAME has catalogue information for this title, but no authorized playback provider is configured. This page will not resolve third-party streams.</p></div><span className="status-pending">NOT AVAILABLE</span></div><div className="detail-actions"><button className="list-button" onClick={()=>toggleSave(selectedFilm.id)}>{saved.includes(selectedFilm.id)?<Bookmark size={15} fill="currentColor"/>:<Plus size={16}/>} {saved.includes(selectedFilm.id)?"Saved to library":"Add to library"}</button><button className="detail-dismiss" onClick={()=>setSelectedFilm(null)}>BACK TO DISCOVERY <ArrowUpRight size={14}/></button></div></div></section></div>}{notice&&<div className="toast" role="status">{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
-</div>;
+      <div className="ticker" aria-label="Movement motto"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>EQUAL RIGHTS FOR EVERYDAY DISCOMFORT <b>✳</b> THE BODY IS NOT A SILENT PARTNER <b>✳</b></span>)}</div></div>
+
+      <section className="dispatch section-pad" id="dispatch">
+        <div className="section-label"><span>01 — THE DISPATCH</span><span>READ THE ROOM / READ THE BODY</span></div>
+        <div className="dispatch-grid">
+          <div className="dispatch-aside"><span className="vertical-note">A NOTE FROM THE EDITORS — 30 NOV 2026</span><span className="big-index">01<span>.</span></span></div>
+          <div className="dispatch-main">
+            <p className="eyebrow">LET THE RECORD SHOW</p>
+            <h2>Some days,<br />the <em>body</em> is<br />the main <span className="serif-italic">problem.</span></h2>
+            <div className="dispatch-copy"><p>There are days when your stomach has its own agenda. Days when an itch appears with absolutely no regard for timing, location or social etiquette. Days when a perfectly ordinary afternoon becomes a full administrative incident.</p><p>We are not here to compare anyone's pain. We are here to give the small, absurd inconveniences of life the unnecessarily serious editorial treatment they deserve.</p><a href="#manifesto" className="text-link">READ OUR POSITION <ArrowUpRight size={15} /></a></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="manifesto" id="manifesto">
+        <div className="manifesto-top"><span>02 — THE MANIFESTO</span><span>ADOPTED WITHOUT A QUORUM</span></div>
+        <div className="manifesto-content">
+          <p className="eyebrow">A MODEST DECLARATION</p>
+          <h2>WE DEMAND<br /><span>THE RIGHT</span><br />TO BE <em>UNCOMFORTABLE.</em></h2>
+          <div className="manifesto-foot"><p>Not every inconvenience needs a movement. But this one has excellent typography.</p><div className="manifesto-seal"><span>THE</span><strong>NC</strong><span>COMMITTEE<br />OF MINOR ISSUES</span></div></div>
+        </div>
+      </section>
+
+      <section className="field-notes section-pad" id="field-notes">
+        <div className="section-label"><span>03 — FIELD NOTES</span><span>OBSERVATIONS / NOT DIAGNOSES</span></div>
+        <div className="field-heading"><h2>THE DAILY<br /><em>REPORT.</em></h2><p>Three recurring headlines from the front lines of being mildly inconvenienced.</p></div>
+        <div className="notes-list">{notes.map((note)=><article className="note" key={note.n}><span className="note-number">{note.n}</span><div className="note-body"><span className="eyebrow">{note.tag}</span><h3>{note.title}</h3><p>{note.copy}</p></div><div className="note-status"><span>{note.mark}</span><MoveUpRight size={19} /></div></article>)}</div>
+        <p className="disclaimer">EDITORIAL DISCLAIMER: This is satire, not medical advice. Persistent, severe or concerning symptoms deserve proper medical attention.</p>
+      </section>
+
+      <section className="closing" id="about">
+        <div className="closing-top"><span>NOCRAMPS® / AN INDEPENDENT SATIRICAL PUBLICATION</span><span>ISSUE 001 — THE BODY FILES BACK</span></div>
+        <h2>IT'S NOT<br /><em>THAT DEEP.</em><br /><span>UNTIL IT IS.</span></h2>
+        <div className="closing-bottom"><p>Take the discomfort seriously.<br />Take the publication less seriously.</p><a href="#top" className="back-top">BACK TO TOP <ArrowUpRight size={15} /></a></div>
+      </section>
+
+      <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. ALL RIGHTS RESERVED. NONE OF THIS IS A MEDICAL OPINION.</span><span>MADE FOR THE MILDLY INCONVENIENCED.</span></footer>
+    </main>
+  );
 }
