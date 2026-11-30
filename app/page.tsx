@@ -43,7 +43,7 @@ export default function Home() {
           <a href="#field-notes" onClick={() => setMenu(false)}>FIELD NOTES</a>
           <a href="#about" onClick={() => setMenu(false)}>ABOUT</a>
         </nav>
-        <a className="header-cta" href="#manifesto">FILE A COMPLAINT <ArrowUpRight size={14} /></a>
+        <a className="header-cta" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">SUPPORT NOCRAMPS <ArrowUpRight size={14} /></a>
         <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       </header>
 
@@ -101,7 +101,7 @@ export default function Home() {
         <div className="closing-bottom"><p>Take the discomfort seriously.<br />Take the publication less seriously.</p><a href="#top" className="back-top">BACK TO TOP <ArrowUpRight size={15} /></a></div>
       </section>
 
-      <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. ALL RIGHTS RESERVED. NONE OF THIS IS A MEDICAL OPINION.</span><span>MADE FOR THE MILDLY INCONVENIENCED.</span></footer>
+      <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. ALL RIGHTS RESERVED. NONE OF THIS IS A MEDICAL OPINION.</span><span>MADE FOR THE MILDLY INCONVENIENCED.</span><a className="footer-support" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">DONATE ↗</a></footer>
     </main>
   );
 }
