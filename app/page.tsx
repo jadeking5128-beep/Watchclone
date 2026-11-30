@@ -1,116 +1,137 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Menu, X, MoveUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Menu, X, MoveUpRight, Plus } from "lucide-react";
 
 const notes = [
-  { n: "01", tag: "PHYSICAL MATTERS", title: "The body has submitted another complaint", copy: "A mysterious ache. A back making its position known. A stomach choosing the least convenient possible moment. The committee acknowledges receipt of these concerns and recommends, for once, not pretending they are imaginary.", mark: "CASE OPEN" },
-  { n: "02", tag: "EMOTIONAL ADMINISTRATION", title: "“I'm fine” remains the official statement", copy: "It is brief, efficient and requires no follow-up questions. It is also occasionally inaccurate. The department recognises that men may experience stress, loneliness, uncertainty and approximately seventeen things they have not found the words for.", mark: "UNDER REVIEW" },
-  { n: "03", tag: "PUBLIC EXPECTATIONS", title: "Being the reliable one is a full-time position", copy: "Fix it. Carry it. Sort it out. Do not make it weird. The job description is extensive; the benefits package remains unclear. Even dependable people are permitted to have a difficult Tuesday.", mark: "NO CLEAR POLICY" },
+  { n: "001", tag: "PHYSICAL DEPARTMENT", title: "The balls itch. The meeting continues.", copy: "A deeply inconvenient sensation has entered the record. The subject has attempted to ignore it with the confidence of a man who has never once solved a problem by ignoring it. Results remain disappointing.", mark: "ITCH / UNRESOLVED" },
+  { n: "002", tag: "INTERNAL COMPLAINTS", title: "Sperm cramps. A phrase no department can explain.", copy: "The phrase has been submitted. The paperwork has been stamped. No peer-reviewed conclusion is being claimed here. Please stop asking the receptionist for a diagram.", mark: "FILED UNDER: WHAT" },
+  { n: "003", tag: "EMOTIONAL ADMINISTRATION", title: "“I'm good” is doing a suspicious amount of work.", copy: "He is tired, stressed, slightly lost and carrying six things nobody asked him to carry. His official statement remains: 'all good, mate.' This office has concerns.", mark: "STATEMENT DISPUTED" },
+  { n: "004", tag: "PUBLIC EXPECTATIONS", title: "Being the reliable one is bullshit sometimes.", copy: "Fix it. Carry it. Pay for it. Know what to do. Never be the reason the group chat gets serious. The job description is extensive; the benefits package is a packet of stale biscuits.", mark: "NO CLEAR POLICY" },
 ];
 
 export default function Home() {
   const [intro, setIntro] = useState(true);
   const [menu, setMenu] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [soundless, setSoundless] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntro(false), 5200);
+    const timer = window.setTimeout(() => setIntro(false), 7200);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
     };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+    return () => { window.clearTimeout(timer); window.removeEventListener("scroll", onScroll); observer.disconnect(); };
   }, []);
 
   const closeIntro = () => setIntro(false);
 
   return (
-    <main>
+    <main className="nocramp-v2">
       <div className="scroll-progress" style={{ width: progress + "%" }} />
       <div className={intro ? "intro intro--visible" : "intro intro--gone"} aria-hidden={!intro}>
         <div className="intro-atmosphere"><i /><i /><i /></div>
-        <div className="intro-top"><span>NOCRAMPS®</span><span>OFFICE OF EVERYDAY MALE DIFFICULTIES</span></div>
+        <div className="intro-top"><span>NOCRAMPS® / FIELD OFFICE 001</span><span>AN INVESTIGATION INTO THE MALE CONDITION</span></div>
         <div className="intro-center">
-          <span className="intro-kicker">A MATTER OF CONSIDERABLE IMPORTANCE</span>
-          <h2 className="intro-statement"><span>HE SAID</span><em>“IT'S NOTHING.”</em><span>IT WAS SOMETHING.</span></h2>
-          <div className="intro-subline"><span>THE RECORD WILL SHOW THAT HE WAS, IN FACT, NOT FINE.</span><b>FILE NO. 001</b></div>
+          <span className="intro-kicker">A DECLARATION / READ BEFORE PROCEEDING</span>
+          <h2 className="intro-statement manifesto-intro"><span>WE HAVE</span><em>RECEIVED</em><span>YOUR COMPLAINT.</span></h2>
+          <p className="intro-manifesto-copy">THE BODY IS NOT A MACHINE. THE MAN IS NOT A FUCKING MACHINE OPERATOR. AND “I'M FINE” IS NOT A MEDICAL, LEGAL OR PARTICULARLY CONVINCING STATEMENT.</p>
+          <div className="intro-subline"><span>THIS OFFICE RECOGNISES THE RIGHT TO BE A MESS.</span><b>DECLARATION 001 / 2026</b></div>
         </div>
-        <div className="intro-bottom"><span>PLEASE REMAIN COMPOSED. OR DON'T.</span><button onClick={closeIntro}>PROCEED WITH DIGNITY <ArrowUpRight size={13} /></button></div>
+        <div className="intro-bottom"><span>NO HEROICS REQUIRED. NO EXPLANATION OWED.</span><button onClick={closeIntro}>ENTER THE RECORD <ArrowUpRight size={13} /></button></div>
+        <span className="intro-index">NC—001</span>
       </div>
 
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Nocramps home">NC<span>®</span></a>
         <nav className={menu ? "nav nav--open" : "nav"}>
-          <a href="#reality" onClick={() => setMenu(false)}>THE SITUATION</a>
-          <a href="#principles" onClick={() => setMenu(false)}>OFFICIAL POSITION</a>
+          <a href="#reality" onClick={() => setMenu(false)}>THE RECORD</a>
+          <a href="#principles" onClick={() => setMenu(false)}>THE MANIFESTO</a>
           <a href="#experiences" onClick={() => setMenu(false)}>CASE FILES</a>
-          <a href="#about" onClick={() => setMenu(false)}>THE PROJECT</a>
+          <a href="#about" onClick={() => setMenu(false)}>THE OFFICE</a>
         </nav>
-        <a className="header-cta" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">FUND THE PAPERWORK <ArrowUpRight size={14} /></a>
+        <a className="header-cta" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">KEEP THIS NONSENSE ALIVE <ArrowUpRight size={14} /></a>
         <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-meta"><span>NOCRAMPS® — EST. FOR REASONS</span><span>THE MALE CONDITION / A PRELIMINARY REPORT</span></div>
+        <div className="hero-meta"><span>NOCRAMPS® — AN UNNECESSARY INSTITUTION</span><span>VOL. 01 / THE BODY KEEPS RECEIPTS</span></div>
         <div className="hero-title-wrap">
-          <p className="eyebrow hero-eyebrow"><span className="dot" /> AN ONGOING MATTER</p>
-          <h1>MEN ARE<br /><em>NOT</em> <span className="outline-word">MAINTENANCE-FREE.</span></h1>
+          <p className="eyebrow hero-eyebrow"><span className="dot" /> OFFICIAL NOTICE / PLEASE DON'T PANIC</p>
+          <h1>MEN ARE<br /><em>NOT</em> <span className="outline-word">FUCKING MACHINES.</span></h1>
           <div className="hero-bottom">
-            <p className="hero-deck">A serious-looking record of the aches, expectations and quiet negotiations involved in being a man. No conclusions have been reached. Several complaints have been filed.</p>
-            <a href="#reality" className="round-link" aria-label="Scroll to the situation"><ArrowDownRight size={25} /></a>
+            <p className="hero-deck">Balls itch. Backs crack. Feelings happen. Sometimes the whole damn system needs a minute. This is the record of ordinary male chaos, presented with entirely unnecessary institutional seriousness.</p>
+            <a href="#reality" className="round-link" aria-label="Scroll to the record"><ArrowDownRight size={25} /></a>
           </div>
         </div>
-        <div className="hero-image">
+        <div className="hero-image cinematic-image">
           <div className="hero-image-grain" />
-          <div className="hero-image-copy"><span>OBSERVATION / DOCUMENTATION / DENIAL</span><span>THE MATTER REMAINS UNRESOLVED</span></div>
-          <div className="hero-image-stamp">UNDER<br />SERIOUS<br />CONSIDERATION</div>
+          <div className="film-frame"><span>CAMERA 01</span><span>SUBJECT: STILL PRETENDING</span><span>00:00:01:24</span></div>
+          <div className="hero-image-copy"><span>OBSERVE / ENDURE / DENY</span><span>THE BODY HAS FILED ANOTHER COMPLAINT</span></div>
+          <div className="hero-image-stamp">NOT<br />FINE<br />ACTUALLY</div>
         </div>
-        <div className="hero-caption"><span>01 / A BRIEF HISTORY OF “I'M GOOD”</span><span>SCROLL TO CONTINUE ↓</span></div>
+        <div className="hero-caption"><span>01 / THE GREAT PERFORMANCE OF BEING FINE</span><span>SCROLL. THE RECORD IS LONG. ↓</span></div>
       </section>
 
-      <div className="ticker" aria-label="Project statements"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>THE BODY HAS REQUESTED A MEETING <b>✳</b> THE MEETING HAS BEEN POSTPONED <b>✳</b></span>)}</div></div>
+      <div className="ticker" aria-label="Project statements"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>THE BODY HAS REQUESTED A BREAK <b>✳</b> MANAGEMENT HAS SAID “AFTER THIS ONE THING” <b>✳</b> </span>)}</div></div>
 
       <section className="dispatch section-pad" id="reality">
-        <div className="section-label"><span>01 — THE SITUATION</span><span>PRELIMINARY FINDINGS / SUBJECT TO DENIAL</span></div>
+        <div className="section-label"><span>01 — THE RECORD</span><span>OBSERVATIONS / NOT A DIAGNOSIS</span></div>
         <div className="dispatch-grid">
           <div className="dispatch-aside"><span className="vertical-note">OFFICE OF GENERAL ENDURANCE</span><span className="big-index">01<span>.</span></span></div>
           <div className="dispatch-main">
-            <p className="eyebrow">A PATTERN HAS BEEN OBSERVED</p>
-            <h2>He was told<br />to <em>be strong.</em><br />So he became<br /><span className="serif-italic">very quiet.</span></h2>
-            <div className="dispatch-copy">
-              <p>There is a familiar expectation that men should be capable, calm, useful and largely unaffected by events. Ideally all at once. Preferably without requiring a calendar invitation to discuss how they are doing.</p>
-              <p>Some men learn to minimise pain, hide uncertainty or turn every difficult conversation into a joke. Not every man lives this way, and no single explanation fits everyone. Still, the pressure to have everything handled can be real. The fact that someone is functioning does not mean nothing is going on.</p>
-              <a href="#principles" className="text-link">VIEW THE OFFICIAL POSITION <ArrowUpRight size={15} /></a>
+            <p className="eyebrow">LET THE RECORD SHOW</p>
+            <h2 className="reveal">HE WAS<br />TOLD TO<br /><em>MAN UP.</em><br /><span className="serif-italic">So he shut up.</span></h2>
+            <div className="dispatch-copy reveal">
+              <p>Somewhere along the way, being a man got mistaken for being a load-bearing wall. Be useful. Be calm. Be tough. Have a solution. Do not make a fuss. Ideally, do all of this while pretending your back doesn't hurt and your brain isn't running seventeen tabs.</p>
+              <p>That's a ridiculous standard. Men are allowed to be tired, uncertain, affectionate, overwhelmed, ridiculous and completely out of answers. You can be strong and still say, “this is a lot of shit.” Both statements can exist in the same room.</p>
+              <a href="#principles" className="text-link">READ THE DECLARATION <ArrowUpRight size={15} /></a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="manifesto" id="principles">
-        <div className="manifesto-top"><span>02 — OFFICIAL POSITION</span><span>ADOPTED AFTER EXTENSIVE THINKING</span></div>
+      <section className="manifesto manifesto-v2" id="principles">
+        <div className="manifesto-top"><span>02 — THE MANIFESTO</span><span>ADOPTED WITHOUT A FUCKING VOTE</span></div>
         <div className="manifesto-content">
-          <p className="eyebrow">A STATEMENT OF UNREASONABLE CLARITY</p>
-          <h2>MEN ARE<br />PEOPLE.<br /><em>THIS IS NOT NEWS.</em></h2>
-          <div className="manifesto-foot"><p>They get tired. They get worried. They need care, friendship and the occasional uninterrupted afternoon. Strength is useful. So is being able to say, “Actually, today has been a lot.”</p><div className="manifesto-seal"><span>NOTED</span><strong>NC</strong><span>MATTER<br />ACKNOWLEDGED</span></div></div>
+          <p className="eyebrow">A SMALL DECLARATION OF HUMAN RIGHTS, BASICALLY</p>
+          <h2 className="reveal">A MAN IS<br />A PERSON.<br /><em>NOT A PUBLIC UTILITY.</em></h2>
+          <div className="manifesto-declarations">
+            <p><b>I.</b> He is allowed to hurt. The body is not a customer-support ticket that can be closed by ignoring it.</p>
+            <p><b>II.</b> He is allowed to talk. “I'm fine” is a sentence, not a binding contract.</p>
+            <p><b>III.</b> He is allowed to need people. Independence is not a competition to see who can suffer most quietly.</p>
+            <p><b>IV.</b> He is allowed to be soft, stupid, funny, scared, kind, angry, or all six before lunch.</p>
+            <p><b>V.</b> His worth is not measured by how much he can carry without asking for help. Fuck that metric.</p>
+          </div>
+          <div className="manifesto-foot"><p>NO GRAND THEORY. NO PERFECT MEN. JUST PEOPLE, DOING THEIR BEST, WITH A BODY THAT SOMETIMES HAS THE WORST FUCKING TIMING.</p><div className="manifesto-seal"><span>DECLARATION</span><strong>NC</strong><span>ARTICLE<br />001—005</span></div></div>
         </div>
       </section>
 
       <section className="field-notes section-pad" id="experiences">
-        <div className="section-label"><span>03 — CASE FILES</span><span>SELECTED INCIDENTS / NO FINAL VERDICT</span></div>
-        <div className="field-heading"><h2>THE MATTER<br /><em>IS STILL ONGOING.</em></h2><p>Experiences vary. The paperwork, regrettably, does not. A few recurring entries from the unofficial record.</p></div>
-        <div className="notes-list">{notes.map((note)=><article className="note" key={note.n}><span className="note-number">{note.n}</span><div className="note-body"><span className="eyebrow">{note.tag}</span><h3>{note.title}</h3><p>{note.copy}</p></div><div className="note-status"><span>{note.mark}</span><MoveUpRight size={19} /></div></article>)}</div>
-        <p className="disclaimer">NOCRAMPS IS AN INDEPENDENT EDITORIAL PROJECT. IT IS NOT A MEDICAL SERVICE OR CHARITY. The humour is dry; the people and their experiences are real. Persistent pain or distress deserves proper attention.</p>
+        <div className="section-label"><span>03 — CASE FILES</span><span>SELECTED INCIDENTS / NAMES WITHHELD</span></div>
+        <div className="field-heading reveal"><h2>THE BODY<br /><em>IS A SNITCH.</em></h2><p>Four files from the endless archive of being a person in a body. Some details have been withheld out of respect for absolutely nobody.</p></div>
+        <div className="notes-list">{notes.map((note)=><article className="note reveal" key={note.n}><span className="note-number">{note.n}</span><div className="note-body"><span className="eyebrow">{note.tag}</span><h3>{note.title}</h3><p>{note.copy}</p></div><div className="note-status"><span>{note.mark}</span><MoveUpRight size={19} /></div></article>)}</div>
+        <p className="disclaimer">NOCRAMPS IS AN INDEPENDENT EDITORIAL PROJECT. IT IS NOT A MEDICAL SERVICE, CHARITY OR ADVOCACY ORGANISATION. “SPERM CRAMPS” IS A JOKE PHRASE, NOT A MEDICAL CLAIM. Persistent pain or distress deserves proper attention; the joke is never a substitute for care.</p>
       </section>
 
       <section className="closing" id="about">
-        <div className="closing-top"><span>NOCRAMPS® / THE OFFICE REMAINS OPEN</span><span>END OF REPORT / NOT THE END OF THE MATTER</span></div>
-        <h2>PLEASE<br /><em>TAKE IT</em><br /><span>UP WITH YOURSELF.</span></h2>
-        <div className="closing-bottom"><p>Take the body seriously.<br />Take the performance of being fine less seriously.</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">SUPPORT THIS PROJECT <ArrowUpRight size={15} /></a></div>
+        <div className="closing-top"><span>NOCRAMPS® / THE OFFICE REMAINS OPEN</span><span>END OF REPORT / BEGINNING OF ANOTHER COMPLAINT</span></div>
+        <h2 className="reveal">YOU ARE<br /><em>NOT A MACHINE.</em><br /><span>ACT LIKE IT.</span></h2>
+        <div className="closing-bottom"><p>Drink some water. Call your friend.<br />Stop pretending every problem is “nothing.”</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">SUPPORT THIS PROJECT <ArrowUpRight size={15} /></a></div>
       </section>
 
-      <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. AN INDEPENDENT EDITORIAL PROJECT.</span><span>THIS CONCLUDES THE REPORT. FOR NOW.</span><a className="footer-support" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE ↗</a></footer>
+      <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. INDEPENDENT EDITORIAL NONSENSE.</span><span>PLEASE FILE ALL COMPLAINTS WITH REALITY.</span><a className="footer-support" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE ↗</a></footer>
     </main>
   );
 }
