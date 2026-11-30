@@ -301,3 +301,5 @@ h1{font-size:clamp(3.5rem,15vw,7.5rem)}
  .scene-two,.scene-three,.scene-four{display:none}
  .intro-film:before{animation:none}
 }
+
+.intro-bottom{position:absolute;right:4.2vw;bottom:82px;z-index:6}.intro-bottom>span{display:none}@media(max-width:760px){.intro-bottom{right:5vw;bottom:82px}}
