@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Menu, X, MoveUpRight } from "lucide-react";
 
 const notes = [
-  { n: "001", tag: "CASE 001 / THE ITCH", title: "An itch has disrupted the entire operation.", copy: "The situation has been escalated. The dignity department has declined to comment.", mark: "ITCH / UNACCEPTABLE" }, 
-  { n: "002", tag: "CASE 002 / THE DISCOMFORT", title: "Comfort has become a national priority.", copy: "The committee requests a ceasefire between the trousers and their occupant.", mark: "COMFORT / REQUIRED" }, 
-  { n: "003", tag: "CASE 003 / THE COMPLAINT", title: "The complaint has been filed. Again.", copy: "The same issue. The same location. A frankly unreasonable number of follow-up reports.", mark: "COMPLAINT / REOPENED" }, 
-  { n: "004", tag: "CASE 004 / THE MISSION", title: "A world with less balls itch is possible.", copy: "This office remains committed to the cause, the cause being a lot less itching and a lot more peace.", mark: "MISSION / ONGOING" }, 
+  { n: "001", tag: "CASE 001 / THE ITCH", title: "An itch has disrupted the entire operation.", copy: "The situation has been escalated. This itchy bullshit is now a matter of public record.", mark: "ITCH / UNACCEPTABLE" }, 
+  { n: "002", tag: "CASE 002 / THE DISCOMFORT", title: "Comfort has become a national priority.", copy: "The committee demands a ceasefire. Nobody signed up for this itchy crap.", mark: "COMFORT / REQUIRED" }, 
+  { n: "003", tag: "CASE 003 / THE COMPLAINT", title: "The complaint has been filed. Again.", copy: "The same damn issue. The same location. An absolutely stupid number of follow-up reports.", mark: "COMPLAINT / REOPENED" }, 
+  { n: "004", tag: "CASE 004 / THE MISSION", title: "A world with less balls itch is possible. Fucking imagine that.", copy: "This office remains committed to the cause, the cause being a lot less itching and a lot more peace.", mark: "MISSION / ONGOING" }, 
 ];
 
 export default function Home() {
@@ -44,10 +44,10 @@ export default function Home() {
         <div className="intro-top"><span>NOCRAMPS® / FIELD OFFICE 001</span><span>THE OFFICIAL BALLS ITCH PREVENTION PROJECT</span></div>
         <div className="intro-film">
           <div className="intro-film-meta"><span>NOCRAMPS® ORIGINAL MOTION STATEMENT</span><span>PLAYBACK / 001—004</span></div>
-          <div className="film-scene scene-one"><span className="scene-index">01 / THE NOTICE</span><h2>WE HAVE<br/><em>RECEIVED</em><br/><span>YOUR COMPLAINT.</span></h2><p>THE ITCH HAS OFFICIALLY GONE TOO FAR.</p></div>
-          <div className="film-scene scene-two"><span className="scene-index">02 / THE FINDING</span><h2>YOU ARE NOT<br/><em>A MACHINE.</em></h2><p>THE COMPLAINT WILL NOT BE IGNORED.</p></div>
-          <div className="film-scene scene-three"><span className="scene-index">03 / THE EVIDENCE</span><h2>BALLS ITCH.<br/><em>ENOUGH IS ENOUGH.</em></h2><p>THE COMMITTEE DEMANDS LESS ITCH.</p></div>
-          <div className="film-scene scene-four"><span className="scene-index">04 / THE REQUEST</span><h2>KEEP THE<br/><em>ITCH UNDER CONTROL.</em></h2><p>INDEPENDENT. UNFUNDED. ITCH-FOCUSED.</p></div>
+          <div className="film-scene scene-one"><span className="scene-index">01 / THE NOTICE</span><h2>WE HAVE<br/><em>RECEIVED</em><br/><span>YOUR COMPLAINT.</span></h2><p>THIS ITCHY BULLSHIT HAS GONE TOO FAR.</p></div>
+          <div className="film-scene scene-two"><span className="scene-index">02 / THE FINDING</span><h2>YOU ARE NOT<br/><em>A MACHINE.</em></h2><p>THIS DAMN COMPLAINT WILL NOT BE IGNORED.</p></div>
+          <div className="film-scene scene-three"><span className="scene-index">03 / THE EVIDENCE</span><h2>BALLS ITCH.<br/><em>ENOUGH IS ENOUGH.</em></h2><p>THE COMMITTEE DEMANDS LESS ITCH. NO MORE BULLSHIT.</p></div>
+          <div className="film-scene scene-four"><span className="scene-index">04 / THE REQUEST</span><h2>KEEP THE<br/><em>ITCHY BULLSHIT UNDER CONTROL.</em></h2><p>INDEPENDENT. UNFUNDED. ITCH-FOCUSED.</p></div>
           <div className="intro-film-footer"><span>AN INDEPENDENT EDITORIAL PROJECT — NOT A CHARITY</span><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">SUPPORT NOCRAMPS <ArrowUpRight size={14}/></a></div>
         </div>
         <div className="intro-bottom"><span>THE FILM WILL END. THE MISSION WILL NOT.</span><button onClick={closeIntro}>SKIP INTRO <ArrowUpRight size={13} /></button></div>
@@ -72,7 +72,7 @@ export default function Home() {
           <p className="eyebrow hero-eyebrow"><span className="dot" /> OFFICIAL NOTICE / ITCH CONTROL</p>
           <h1>BALLS<br /><em>ITCH.</em> <span className="outline-word">WE OBJECT.</span></h1>
           <div className="hero-bottom">
-            <p className="hero-deck">NOCRAMPS exists for one reason: to make balls itch less of a daily nuisance. We take the issue with completely unnecessary seriousness, document the complaints, and keep the mission moving. Less itch. More peace. That's the whole brief.</p>
+            <p className="hero-deck">NOCRAMPS exists for one reason: to make balls itch less of a daily nuisance. Because this crap has gone on long enough. We take the issue with completely unnecessary seriousness, document the complaints, and keep the mission moving. Less itch. More peace. That's the whole brief.</p>
             <a href="#reality" className="round-link" aria-label="Scroll to the record"><ArrowDownRight size={25} /></a>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function Home() {
             <p className="eyebrow">LET THE RECORD ITCH LESS</p>
             <h2 className="reveal">THE ITCH<br />HAS BEEN<br /><em>REPORTED.</em><br /><span className="serif-italic">We demand relief.</span></h2>
             <div className="dispatch-copy reveal">
-              <p>An itch should not require a full administrative response. Yet here we are: filing reports, convening committees, and demanding a future with fewer uncomfortable moments.</p>
+              <p>An itch should not require a full administrative response. Yet here we are: filing reports, convening committees, and dealing with this ridiculous itchy bullshit.</p>
               <p>Our position is simple: balls itch is the problem. NOCRAMPS is the unnecessarily formal response. This is not medical advice or a medical service; it is an independent creative project built around one very specific complaint.</p>
               <a href="#principles" className="text-link">READ THE MISSION <ArrowUpRight size={15} /></a>
             </div>
@@ -110,9 +110,9 @@ export default function Home() {
           <h2 className="reveal">BALLS SHOULD<br />BE LEFT IN<br /><em>PEACE.</em></h2>
           <div className="manifesto-declarations">
             <p><b>I.</b> Balls itch. This office recognises the complaint.</p>
-            <p><b>II.</b> Comfort is not a luxury. It is the entire point.</p>
-            <p><b>III.</b> The itch is not the boss of anybody.</p>
-            <p><b>IV.</b> The complaint deserves a proper hearing, not another shrug.</p>
+            <p><b>II.</b> Comfort is not a luxury. It is the damn point.</p>
+            <p><b>III.</b> The itch is not the boss of anybody. Tell that annoying bastard to back off.</p>
+            <p><b>IV.</b> The complaint deserves a proper hearing, not another useless fucking shrug.</p>
             <p><b>V.</b> Less itch. More peace. End of discussion.</p>
           </div>
           <div className="manifesto-foot"><p>NO GRAND THEORY. NO SIDE QUESTS. ONE MISSION: LESS BALLS ITCH. FUCKING FINALLY.</p><div className="manifesto-seal"><span>DECLARATION</span><strong>NC</strong><span>ARTICLE<br />001—005</span></div></div>
@@ -129,7 +129,7 @@ export default function Home() {
 
       <section className="field-notes section-pad" id="experiences">
         <div className="section-label"><span>04 — CASE FILES</span><span>SELECTED INCIDENTS / NAMES WITHHELD</span></div>
-        <div className="field-heading reveal"><h2>LIFE<br /><em>IS A LOT.</em></h2><p>Four official reports from the ongoing campaign against balls itch.</p></div>
+        <div className="field-heading reveal"><h2>LIFE<br /><em>IS A LOT.</em></h2><p>Four official reports from the ongoing campaign against this persistent itchy crap.</p></div>
         <div className="notes-list">{notes.map((note)=><article className="note reveal" key={note.n}><span className="note-number">{note.n}</span><div className="note-body"><span className="eyebrow">{note.tag}</span><h3>{note.title}</h3><p>{note.copy}</p></div><div className="note-status"><span>{note.mark}</span><MoveUpRight size={19} /></div></article>)}</div>
         <p className="disclaimer">NOCRAMPS IS AN INDEPENDENT CREATIVE PROJECT, NOT A MEDICAL SERVICE OR CHARITY. Its anti-itch mission is comedic and does not make medical claims.</p>
       </section>
@@ -137,7 +137,7 @@ export default function Home() {
       <section className="closing" id="about">
         <div className="closing-top"><span>NOCRAMPS® / THE ANTI-ITCH OFFICE</span><span>END OF REPORT / THE MISSION CONTINUES</span></div>
         <h2 className="reveal">LESS<br /><em>BALLS ITCH.</em><br /><span>MORE PEACE.</span></h2>
-        <div className="closing-bottom"><p>The mission is simple.<br />The itch is not invited.</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">MAKE A CONTRIBUTION <ArrowUpRight size={15} /></a></div>
+        <div className="closing-bottom"><p>The mission is simple.<br />The itch can fuck right off.</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">MAKE A CONTRIBUTION <ArrowUpRight size={15} /></a></div>
       </section>
 
       <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. INDEPENDENT ANTI-ITCH NONSENSE.</span><span>PLEASE FILE ALL ITCH COMPLAINTS HERE.</span><a className="footer-support" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE ↗</a></footer>
