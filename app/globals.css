@@ -339,3 +339,35 @@ h1{font-size:clamp(3.5rem,15vw,7.5rem)}
  .film-scene p{font-size:8px}
  .intro-film-footer{min-height:44px;padding-top:8px}
 }
+
+
+/* NOCRAMPS / institutional anti-itch campaign */
+.counter-strip{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:42px 4.2vw;background:#111;border-bottom:1px solid #333}
+.counter-strip>div{display:grid;grid-template-columns:auto auto;align-items:end;column-gap:18px}
+.counter-strip .eyebrow{grid-column:1/-1;margin-bottom:12px}
+.counter-strip strong{font:900 clamp(3.8rem,8vw,7rem)/.8 var(--sans);letter-spacing:-.1em;font-variant-numeric:tabular-nums}
+.counter-caption{font:8px/1.6 var(--mono);letter-spacing:.1em;color:#888;max-width:130px}
+.counter-strip>p{font:700 clamp(1.2rem,3vw,2.5rem)/1.05 var(--sans);letter-spacing:-.06em;text-align:right;margin:0}
+.counter-strip>p em{font:italic 500 1em var(--serif);color:#aaa}
+.final-bulletin{position:relative;overflow:hidden;background:#e7e5df;color:#090909;padding:35px 4.2vw 65px;min-height:76vh;display:flex;flex-direction:column;justify-content:space-between}
+.final-bulletin:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,transparent 0 4px,#111 5px)}
+.final-bulletin>.eyebrow{position:relative;color:#555}
+.bulletin-lines{position:relative;padding:8vh 5vw}
+.bulletin-lines p{font:900 clamp(2rem,7.2vw,7rem)/.94 var(--sans);letter-spacing:-.08em;margin:0 0 1.1rem;animation:bulletinIn .85s both}
+.bulletin-lines p:nth-child(2){animation-delay:.25s}
+.bulletin-lines p:nth-child(3){animation-delay:.5s}
+.bulletin-lines p:nth-child(4){animation-delay:.8s}
+.bulletin-lines .bulletin-last{font:italic 600 clamp(3rem,10vw,9rem)/.9 var(--serif);letter-spacing:-.07em;margin-top:2rem;color:#777}
+@keyframes bulletinIn{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.bulletin-stamp{position:absolute;right:7vw;bottom:6vh;border:2px solid #333;border-radius:50%;width:116px;height:116px;display:grid;place-content:center;text-align:center;font:9px/1.5 var(--mono);letter-spacing:.08em;transform:rotate(12deg);color:#333}
+@media(max-width:760px){
+ .counter-strip{padding:32px 5vw;align-items:flex-start;flex-direction:column;gap:24px}
+ .counter-strip>div{grid-template-columns:auto auto}
+ .counter-strip>p{text-align:left;font-size:1.5rem}
+ .final-bulletin{padding:25px 5vw 42px;min-height:65vh}
+ .bulletin-lines{padding:9vh 0 12vh}
+ .bulletin-lines p{font-size:clamp(1.9rem,8.4vw,4.2rem)}
+ .bulletin-lines .bulletin-last{font-size:clamp(3rem,13vw,6rem)}
+ .bulletin-stamp{width:82px;height:82px;font-size:7px;right:6vw;bottom:3vh}
+}
+@media(prefers-reduced-motion:reduce){.bulletin-lines p{animation:none}}
