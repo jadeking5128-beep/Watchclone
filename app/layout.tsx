@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NOCRAMPS® — The Body Has Opinions",
-  description: "A very unofficial satirical publication about the small, ridiculous inconveniences of being human.",
+  title: "NOCRAMPS — Men's Wellbeing & Awareness",
+  description: "An awareness project about men's physical health, emotional wellbeing, social expectations and the importance of being heard.",
   applicationName: "NOCRAMPS",
 };
 
