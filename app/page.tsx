@@ -15,6 +15,7 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [progress, setProgress] = useState(0);
   const [fileCount, setFileCount] = useState(1);
+  const [broadcast, setBroadcast] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIntro(false), 14000);
@@ -64,6 +65,7 @@ export default function Home() {
           <a href="#experiences" onClick={() => setMenu(false)}>CASE FILES</a>
           <a href="#about" onClick={() => setMenu(false)}>THE OFFICE</a>
         </nav>
+        <button className="emergency-trigger" onClick={() => setBroadcast(true)}> <span className="emergency-light" /> EMERGENCY BROADCAST <ArrowUpRight size={13} /></button>
         <a className="header-cta" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">SUPPORT THE PROJECT <ArrowUpRight size={14} /></a>
         <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       </header>
@@ -88,6 +90,16 @@ export default function Home() {
       </section>
 
       <div className="ticker" aria-label="Project statements"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>BALLS ITCH <b>✳</b> THIS IS SOME BULLSHIT <b>✳</b> LESS ITCH MORE PEACE <b>✳</b> </span>)}</div></div>
+
+      <section className="propaganda-wall" id="propaganda" aria-label="NOCRAMPS propaganda poster wall">
+        <div className="propaganda-heading"><span>FIELD CAMPAIGN / PRINT DIVISION</span><span>POSTERS 001—003 / DISPLAY ACTIVE</span></div>
+        <div className="poster-grid">
+          <article className="campaign-poster poster-one"><span className="poster-topline">NOCRAMPS® / PUBLIC NOTICE 001</span><h2>ITCH<br/><em>IS NOT</em><br/>POLICY.</h2><div className="poster-bottom"><span>DEPARTMENT OF ITCH AFFAIRS</span><b>001</b></div><span className="poster-stamp">REJECTED</span></article>
+          <article className="campaign-poster poster-two"><span className="poster-topline">OFFICIAL CAMPAIGN / 002</span><div className="poster-symbol">NC</div><h2>MAKE<br/>PEACE.<br/><em>NOT ITCH.</em></h2><div className="poster-bottom"><span>LESS ITCH. MORE PEACE.</span><b>002</b></div></article>
+          <article className="campaign-poster poster-three"><span className="poster-topline">FIELD ORDER / 003 — URGENT</span><h2>THE<br/>ITCH<br/><em>ENDS<br/>HERE.</em></h2><div className="poster-bottom"><span>FILE YOUR OBJECTION</span><b>003</b></div><span className="poster-cross">×</span></article>
+        </div>
+        <p className="propaganda-footnote">THREE POSTERS. ONE OBJECTIVE. AN UNREASONABLE AMOUNT OF PRINTING.</p>
+      </section>
 
       <section className="counter-strip" aria-label="Decorative simulated complaint counter"><div><span className="eyebrow">OFFICE FILE REGISTER / SIMULATED COUNTER</span><strong>{String(fileCount).padStart(3, "0")}</strong><span className="counter-caption">COMPLAINT FILES IN THIS FICTIONAL DISPLAY</span></div><p>THE PAPERWORK IS RIDICULOUS.<br/><em>THE ITCH IS WORSE.</em></p></section>
 
@@ -145,6 +157,8 @@ export default function Home() {
         <h2 className="reveal">LESS<br /><em>BALLS ITCH.</em><br /><span>MORE PEACE.</span></h2>
         <div className="closing-bottom"><p>ONE MISSION. ONE ENEMY.<br />THE ITCH CAN FUCK RIGHT OFF.</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">MAKE A CONTRIBUTION <ArrowUpRight size={15} /></a></div>
       </section>
+
+      {broadcast && <div className="broadcast-overlay" role="dialog" aria-modal="true" aria-labelledby="broadcast-title"><div className="broadcast-scanlines" /><div className="broadcast-top"><span><i className="broadcast-live-dot" /> NOCRAMPS EMERGENCY NETWORK</span><span>TRANSMISSION 001 / PRIORITY RED</span></div><div className="broadcast-content"><span className="broadcast-kicker">OFFICIAL INTERRUPTION / ALL FIELD UNITS</span><h2 id="broadcast-title">THIS IS<br/><em>NOT</em> A DRILL.</h2><div className="broadcast-rule" /><p className="broadcast-message">A BALLS-ITCH EVENT HAS BEEN REPORTED.</p><p className="broadcast-subcopy">Remain calm. Maintain your dignity. Direct all complaints to the Department of Itch Affairs. The situation is being treated with an entirely unnecessary level of seriousness.</p><strong className="broadcast-order">LESS ITCH. MORE PEACE. THAT IS THE ORDER.</strong></div><div className="broadcast-bottom"><span>NOCRAMPS® / INDEPENDENT CAMPAIGN ALERT</span><button onClick={() => setBroadcast(false)}>ACKNOWLEDGE &amp; DISMISS <X size={15}/></button></div></div>}
 
       <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. INDEPENDENT ANTI-ITCH ADMINISTRATION.</span><span>PLEASE FILE ALL ITCH COMPLAINTS HERE.</span><a className="footer-support" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE ↗</a></footer>
     </main>
