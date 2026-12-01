@@ -46,6 +46,7 @@ export default function Home() {
         <div className="intro-atmosphere"><i /><i /><i /></div>
         <div className="intro-top"><span>NOCRAMPS® / FIELD OFFICE 001</span><span>THE OFFICIAL BALLS ITCH PREVENTION PROJECT</span></div>
         <div className="intro-film">
+          <div className="intro-optics" aria-hidden="true"><i className="optics-cloud optics-cloud-a" /><i className="optics-cloud optics-cloud-b" /><i className="optics-streak" /><i className="optics-dust" /></div>
           <div className="intro-film-meta"><span>NOCRAMPS® ORIGINAL MOTION STATEMENT</span><span>PLAYBACK / 001—004</span></div>
           <div className="film-scene scene-one"><span className="scene-index">01 / THE NOTICE</span><h2>WE HAVE<br/><em>RECEIVED</em><br/><span>YOUR COMPLAINT.</span></h2><p>THIS ITCHY BULLSHIT HAS GONE TOO FAR.</p></div>
           <div className="film-scene scene-two"><span className="scene-index">02 / THE FINDING</span><h2>THIS IS<br/><em>SOME BULLSHIT.</em></h2><p>THE OFFICE DEMANDS AN IMMEDIATE END TO THE ITCH.</p></div>
