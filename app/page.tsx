@@ -27,9 +27,11 @@ export default function Home() {
     }
     const timer = hasSeenIntro ? undefined : window.setTimeout(() => setIntro(false), 14000);
     const counterTimer = window.setInterval(() => setFileCount((n) => n >= 84 ? 1 : n + 1), 90);
+    const page = document.querySelector(".nocramp-v2");
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      page?.style.setProperty("--hero-parallax", `${Math.min(window.scrollY * 0.12, 72)}px`);
     };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -38,8 +40,8 @@ export default function Home() {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    }, { threshold: 0.14, rootMargin: "0px 0px -7% 0px" });
+    document.querySelectorAll(".reveal, .cinema-chapter").forEach((el) => observer.observe(el));
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { if (timer !== undefined) window.clearTimeout(timer); window.clearInterval(counterTimer); window.removeEventListener("scroll", onScroll); observer.disconnect(); };
   }, []);
@@ -48,6 +50,8 @@ export default function Home() {
 
   return (
     <main className="nocramp-v2">
+      <div className="film-grain-overlay" aria-hidden="true" />
+      <div className="film-gate-overlay" aria-hidden="true" />
       <div className="scroll-progress" style={{ width: progress + "%" }} />
       <div className={intro ? "intro intro--visible" : "intro intro--gone"} aria-hidden={!intro}>
         <div className="intro-atmosphere"><i /><i /><i /></div>
@@ -78,7 +82,7 @@ export default function Home() {
         <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero cinema-chapter" id="top">
         <div className="hero-meta"><span>NOCRAMPS® — THE ANTI-ITCH ADMINISTRATION</span><span>VOL. 01 / THE ANTI-ITCH AGENDA</span></div>
         <div className="hero-title-wrap">
           <p className="eyebrow hero-eyebrow"><span className="dot" /> GOVERNMENT-LEVEL SERIOUSNESS / ZERO ACTUAL AUTHORITY</p>
@@ -97,14 +101,14 @@ export default function Home() {
         <div className="hero-caption"><span>01 / THE GREAT WAR AGAINST ITCH</span><span>SCROLL. THE RECORD IS LONG. ↓</span></div>
       </section>
 
-      <section className="primary-support-bar" aria-label="Support NOCRAMPS">
+      <section className="primary-support-bar cinema-chapter" aria-label="Support NOCRAMPS">
         <div><span>THE CAMPAIGN NEEDS BACKING</span><strong>KEEP THE ANTI-ITCH PROJECT RUNNING.</strong><p>Independent project. Reader-supported. Every contribution helps maintain the site and produce campaign work.</p></div>
         <a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE NOW <ArrowUpRight size={18}/></a>
       </section>
 
-      <div className="ticker" aria-label="Project statements"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>BALLS ITCH <b>✳</b> THIS IS SOME BULLSHIT <b>✳</b> LESS ITCH MORE PEACE <b>✳</b> </span>)}</div></div>
+      <div className="ticker cinema-chapter" aria-label="Project statements"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>BALLS ITCH <b>✳</b> THIS IS SOME BULLSHIT <b>✳</b> LESS ITCH MORE PEACE <b>✳</b> </span>)}</div></div>
 
-      <section className="propaganda-wall" id="propaganda" aria-label="NOCRAMPS propaganda poster wall">
+      <section className="propaganda-wall cinema-chapter" id="propaganda" aria-label="NOCRAMPS propaganda poster wall">
         <div className="propaganda-heading"><span>FIELD CAMPAIGN / PRINT DIVISION</span><span>POSTERS 001—003 / DISPLAY ACTIVE</span></div>
         <div className="poster-grid">
           <article className="campaign-poster poster-one"><span className="poster-topline">NOCRAMPS® / PUBLIC NOTICE 001</span><h2>ITCH<br/><em>IS NOT</em><br/>POLICY.</h2><div className="poster-bottom"><span>DEPARTMENT OF ITCH AFFAIRS</span><b>001</b></div><span className="poster-stamp">REJECTED</span></article>
@@ -114,9 +118,9 @@ export default function Home() {
         <p className="propaganda-footnote">THREE POSTERS. ONE OBJECTIVE. AN UNREASONABLE AMOUNT OF PRINTING.</p>
       </section>
 
-      <section className="counter-strip" aria-label="Decorative simulated complaint counter"><div><span className="eyebrow">OFFICE FILE REGISTER / SIMULATED COUNTER</span><strong>{String(fileCount).padStart(3, "0")}</strong><span className="counter-caption">COMPLAINT FILES IN THIS FICTIONAL DISPLAY</span></div><p>THE PAPERWORK IS RIDICULOUS.<br/><em>THE ITCH IS WORSE.</em></p></section>
+      <section className="counter-strip cinema-chapter" aria-label="Decorative simulated complaint counter"><div><span className="eyebrow">OFFICE FILE REGISTER / SIMULATED COUNTER</span><strong>{String(fileCount).padStart(3, "0")}</strong><span className="counter-caption">COMPLAINT FILES IN THIS FICTIONAL DISPLAY</span></div><p>THE PAPERWORK IS RIDICULOUS.<br/><em>THE ITCH IS WORSE.</em></p></section>
 
-      <section className="dispatch section-pad" id="reality">
+      <section className="dispatch section-pad cinema-chapter" id="reality">
         <div className="section-label"><span>01 — THE RECORD</span><span>BALLS ITCH / THE OFFICIAL RECORD</span></div>
         <div className="dispatch-grid">
           <div className="dispatch-aside"><span className="vertical-note">OFFICE OF GENERAL ENDURANCE</span><span className="big-index">01<span>.</span></span></div>
@@ -132,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto manifesto-v2" id="principles">
+      <section className="manifesto manifesto-v2 cinema-chapter" id="principles">
         <div className="manifesto-top"><span>02 — THE MISSION</span><span>APPROVED BY THE ITCH COMMITTEE</span></div>
         <div className="manifesto-content">
           <p className="eyebrow">A VERY SPECIFIC DECLARATION</p>
@@ -148,7 +152,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="support-section" id="support">
+      <section className="support-section cinema-chapter" id="support">
         <div className="support-kicker"><span>03 — THE ITCH RELIEF FUND</span><span>INDEPENDENT / READER-SUPPORTED</span></div>
         <div className="support-grid">
           <div><p className="eyebrow">THE ANTI-ITCH WAR CHEST</p><h2>FUND THE<br/><em>FIGHT AGAINST ITCH.</em></h2></div>
@@ -156,16 +160,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="field-notes section-pad" id="experiences">
+      <section className="field-notes section-pad cinema-chapter" id="experiences">
         <div className="section-label"><span>04 — CASE FILES</span><span>SELECTED INCIDENTS / NAMES WITHHELD</span></div>
         <div className="field-heading reveal"><h2>THE ITCH<br /><em>FILES.</em></h2><p>Four official reports from the ongoing campaign against this persistent itchy crap.</p></div>
         <div className="notes-list">{notes.map((note)=><article className="note reveal" key={note.n}><span className="note-number">{note.n}</span><div className="note-body"><span className="eyebrow">{note.tag}</span><h3>{note.title}</h3><p>{note.copy}</p></div><div className="note-status"><span>{note.mark}</span><MoveUpRight size={19} /></div></article>)}</div>
         <p className="disclaimer">NOCRAMPS IS AN INDEPENDENT CREATIVE PROJECT, NOT A MEDICAL SERVICE OR CHARITY. Its anti-itch mission is comedic and does not make medical claims.</p>
       </section>
 
-      <section className="final-bulletin" aria-label="Final campaign bulletin"><span className="eyebrow">FINAL BULLETIN / NOCRAMPS FIELD OFFICE</span><div className="bulletin-lines"><p>THE ITCH WAS WARNED.</p><p>THE COMPLAINT WAS FILED.</p><p>THE MISSION CONTINUES.</p><p className="bulletin-last">FUCK THE ITCH.</p></div><span className="bulletin-stamp">FILE CLOSED<br/>MISSION ACTIVE</span></section>
+      <section className="final-bulletin cinema-chapter" aria-label="Final campaign bulletin"><span className="eyebrow">FINAL BULLETIN / NOCRAMPS FIELD OFFICE</span><div className="bulletin-lines"><p>THE ITCH WAS WARNED.</p><p>THE COMPLAINT WAS FILED.</p><p>THE MISSION CONTINUES.</p><p className="bulletin-last">FUCK THE ITCH.</p></div><span className="bulletin-stamp">FILE CLOSED<br/>MISSION ACTIVE</span></section>
 
-      <section className="closing" id="about">
+      <section className="closing cinema-chapter" id="about">
         <div className="closing-top"><span>NOCRAMPS® / THE ANTI-ITCH ADMINISTRATION</span><span>END OF REPORT / THE MISSION CONTINUES</span></div>
         <h2 className="reveal">LESS<br /><em>BALLS ITCH.</em><br /><span>MORE PEACE.</span></h2>
         <div className="closing-bottom"><p>ONE MISSION. ONE ENEMY.<br />THE ITCH CAN FUCK RIGHT OFF.</p><a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer" className="back-top">MAKE A CONTRIBUTION <ArrowUpRight size={15} /></a></div>
