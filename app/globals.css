@@ -464,3 +464,14 @@ h1{font-size:clamp(3.5rem,15vw,7.5rem)}
 
 /* Intro playback is a single 14-second sequence, never a looping overlay */
 .film-scene{animation-iteration-count:1;animation-delay:0s}
+
+
+/* Primary contribution strip — make project support a first-class action */
+.primary-support-bar{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:30px 4.2vw;background:#e7e5df;color:#090909;border-top:1px solid #aaa;border-bottom:1px solid #aaa}
+.primary-support-bar>div{display:grid;gap:8px}
+.primary-support-bar>div>span{font:9px var(--mono);letter-spacing:.16em;color:#666}
+.primary-support-bar strong{font:900 clamp(1.35rem,3.2vw,3rem)/.98 var(--sans);letter-spacing:-.065em}
+.primary-support-bar p{font-size:12px;line-height:1.6;color:#555;margin:0}
+.primary-support-bar>a{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px;min-width:230px;padding:19px 20px;background:#080808;color:#f0eee9;border:1px solid #080808;font:10px var(--mono);letter-spacing:.12em;transition:background .25s,color .25s,transform .25s}
+.primary-support-bar>a:hover{background:transparent;color:#080808;transform:translateY(-3px)}
+@media(max-width:760px){.primary-support-bar{align-items:stretch;flex-direction:column;gap:20px;padding:28px 5vw}.primary-support-bar>a{width:100%;min-width:0}.primary-support-bar strong{font-size:clamp(1.5rem,7vw,2.5rem)}}
