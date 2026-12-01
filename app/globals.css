@@ -460,3 +460,7 @@ h1{font-size:clamp(3.5rem,15vw,7.5rem)}
  .optics-cloud,.optics-streak,.optics-dust,.intro-film:after,.film-scene h2{animation:none!important}
  .film-scene{animation-name:scenePlayback!important}
 }
+
+
+/* Intro playback is a single 14-second sequence, never a looping overlay */
+.film-scene{animation-iteration-count:1;animation-delay:0s}
