@@ -169,6 +169,14 @@ export default function Home() {
 
       <section className="final-bulletin cinema-chapter" aria-label="Final campaign bulletin"><span className="eyebrow">FINAL BULLETIN / NOCRAMPS FIELD OFFICE</span><div className="bulletin-lines"><p>THE ITCH WAS WARNED.</p><p>THE COMPLAINT WAS FILED.</p><p>THE MISSION CONTINUES.</p><p className="bulletin-last">FUCK THE ITCH.</p></div><span className="bulletin-stamp">FILE CLOSED<br/>MISSION ACTIVE</span></section>
 
+
+      <section className="typography-sequence cinema-chapter" aria-label="Cinematic mission statements">
+        <div className="sequence-meta"><span>NOCRAMPS® / THE STATEMENT</span><span>THREE FRAMES / ONE MISSION</span></div>
+        <div className="sequence-frame sequence-frame-one"><span className="sequence-index">FRAME 01 — THE FACT</span><p className="sequence-line reveal">THE ITCH<br/><em>IS REAL.</em></p><span className="sequence-note">A FORMAL RECORD OF A VERY UNWELCOME DISTURBANCE.</span></div>
+        <div className="sequence-frame sequence-frame-two"><span className="sequence-index">FRAME 02 — THE POSITION</span><p className="sequence-line reveal">COMFORT<br/><em>IS NON-NEGOTIABLE.</em></p><span className="sequence-note">NO MORE SHRUGS. NO MORE ITCH-RELATED NONSENSE.</span></div>
+        <div className="sequence-frame sequence-frame-three"><span className="sequence-index">FRAME 03 — THE ORDER</span><p className="sequence-line reveal">LESS ITCH.<br/><em>MORE PEACE.</em></p><span className="sequence-note">THE OFFICE HAS MADE ITS POSITION CLEAR.</span></div>
+        <div className="sequence-footer"><span>END OF STATEMENT / CONTINUE TO FINAL TRANSMISSION</span><span>NC—003</span></div>
+      </section>
       <section className="closing cinema-chapter" id="about">
         <div className="closing-top"><span>NOCRAMPS® / THE ANTI-ITCH ADMINISTRATION</span><span>END OF REPORT / THE MISSION CONTINUES</span></div>
         <h2 className="reveal">LESS<br /><em>BALLS ITCH.</em><br /><span>MORE PEACE.</span></h2>
@@ -177,6 +185,25 @@ export default function Home() {
 
       {broadcast && <div className="broadcast-overlay" role="dialog" aria-modal="true" aria-labelledby="broadcast-title"><div className="broadcast-scanlines" /><div className="broadcast-top"><span><i className="broadcast-live-dot" /> NOCRAMPS EMERGENCY NETWORK</span><span>TRANSMISSION 001 / PRIORITY RED</span></div><div className="broadcast-content"><span className="broadcast-kicker">OFFICIAL INTERRUPTION / ALL FIELD UNITS</span><h2 id="broadcast-title">THIS IS<br/><em>NOT</em> A DRILL.</h2><div className="broadcast-rule" /><p className="broadcast-message">A BALLS-ITCH EVENT HAS BEEN REPORTED.</p><p className="broadcast-subcopy">Remain calm. Maintain your dignity. Direct all complaints to the Department of Itch Affairs. The situation is being treated with an entirely unnecessary level of seriousness.</p><strong className="broadcast-order">LESS ITCH. MORE PEACE. THAT IS THE ORDER.</strong></div><div className="broadcast-bottom"><span>NOCRAMPS® / INDEPENDENT CAMPAIGN ALERT</span><button onClick={() => setBroadcast(false)}>ACKNOWLEDGE &amp; DISMISS <X size={15}/></button></div></div>}
 
+
+      <section className="end-credits cinema-chapter" aria-label="NOCRAMPS end credits">
+        <div className="credits-header"><span>NOCRAMPS® ORIGINAL CAMPAIGN</span><span>END CREDITS / TRANSMISSION COMPLETE</span></div>
+        <div className="credits-window"><div className="credits-roll">
+          <p className="credits-overline">AN INDEPENDENT CREATIVE PROJECT</p>
+          <h2>NOCRAMPS<span>®</span></h2>
+          <p className="credits-tagline">THE ANTI-ITCH OFFICE</p>
+          <div className="credits-rule" />
+          <p className="credits-label">THE MISSION</p><p className="credits-large">LESS BALLS ITCH.<br/><em>MORE PEACE.</em></p>
+          <p className="credits-label">THE RECORD</p><p>COMPLAINTS RECEIVED<br/>FILES MAINTAINED<br/>THE ITCH FORMALLY OBJECTED TO</p>
+          <p className="credits-label">PRODUCED BY</p><p>THE NOCRAMPS FIELD OFFICE</p>
+          <p className="credits-label">SUPPORTED BY</p><p>EVERYONE BACKING THE ANTI-ITCH PROJECT</p>
+          <div className="credits-rule" />
+          <p className="credits-final">THE ITCH WAS WARNED.<br/>THE MISSION CONTINUES.</p>
+          <a className="credits-cta" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">KEEP THE PROJECT RUNNING <ArrowUpRight size={17}/></a>
+          <p className="credits-small">NO CHARITY. NO MEDICAL CLAIMS. JUST ONE VERY SPECIFIC MISSION.</p>
+          <p className="credits-endmark">NC—001 / END OF TRANSMISSION</p>
+        </div></div>
+      </section>
       <footer className="footer"><a href="#top" className="footer-mark">NC<span>®</span></a><span>© 2026 NOCRAMPS. INDEPENDENT ANTI-ITCH ADMINISTRATION.</span><span>PLEASE FILE ALL ITCH COMPLAINTS HERE.</span><a className="footer-support" href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE ↗</a></footer>
     </main>
   );
