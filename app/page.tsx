@@ -97,6 +97,11 @@ export default function Home() {
         <div className="hero-caption"><span>01 / THE GREAT WAR AGAINST ITCH</span><span>SCROLL. THE RECORD IS LONG. ↓</span></div>
       </section>
 
+      <section className="primary-support-bar" aria-label="Support NOCRAMPS">
+        <div><span>THE CAMPAIGN NEEDS BACKING</span><strong>KEEP THE ANTI-ITCH PROJECT RUNNING.</strong><p>Independent project. Reader-supported. Every contribution helps maintain the site and produce campaign work.</p></div>
+        <a href="https://continentalstudio.gumroad.com/l/nmxucn" target="_blank" rel="noopener noreferrer">CONTRIBUTE NOW <ArrowUpRight size={18}/></a>
+      </section>
+
       <div className="ticker" aria-label="Project statements"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>BALLS ITCH <b>✳</b> THIS IS SOME BULLSHIT <b>✳</b> LESS ITCH MORE PEACE <b>✳</b> </span>)}</div></div>
 
       <section className="propaganda-wall" id="propaganda" aria-label="NOCRAMPS propaganda poster wall">
