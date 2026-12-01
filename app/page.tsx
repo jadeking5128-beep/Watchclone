@@ -27,7 +27,7 @@ export default function Home() {
     }
     const timer = hasSeenIntro ? undefined : window.setTimeout(() => setIntro(false), 14000);
     const counterTimer = window.setInterval(() => setFileCount((n) => n >= 84 ? 1 : n + 1), 90);
-    const page = document.querySelector(".nocramp-v2");
+    const page = document.querySelector<HTMLElement>(".nocramp-v2");
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
