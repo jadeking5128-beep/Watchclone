@@ -18,7 +18,14 @@ export default function Home() {
   const [broadcast, setBroadcast] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntro(false), 14000);
+    const introSeenKey = "nocramps-intro-seen";
+    const hasSeenIntro = window.sessionStorage.getItem(introSeenKey) === "1";
+    if (hasSeenIntro) {
+      setIntro(false);
+    } else {
+      window.sessionStorage.setItem(introSeenKey, "1");
+    }
+    const timer = hasSeenIntro ? undefined : window.setTimeout(() => setIntro(false), 14000);
     const counterTimer = window.setInterval(() => setFileCount((n) => n >= 84 ? 1 : n + 1), 90);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -34,7 +41,7 @@ export default function Home() {
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.clearTimeout(timer); window.clearInterval(counterTimer); window.removeEventListener("scroll", onScroll); observer.disconnect(); };
+    return () => { if (timer !== undefined) window.clearTimeout(timer); window.clearInterval(counterTimer); window.removeEventListener("scroll", onScroll); observer.disconnect(); };
   }, []);
 
   const closeIntro = () => setIntro(false);
